@@ -1,0 +1,25 @@
+<div class="todo-form">
+  <form (ngSubmit)="onSubmit()" class="d-flex flex-column flex-sm-row gap-2">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="¿Qué necesitas hacer?"
+      [(ngModel)]="newTodoText"
+      (keypress)="onKeyPress($event)"
+      [disabled]="isSubmitting()"
+      name="newTodo"
+      required
+    />
+    <button
+      type="submit"
+      class="btn btn-primary flex-shrink-0"
+      [disabled]="!newTodoText().trim() || isSubmitting()"
+    >
+      @if (isSubmitting()) {
+      <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+      }
+      <span class="d-none d-sm-inline">Agregar</span>
+      <span class="d-sm-none">+</span>
+    </button>
+  </form>
+</div>

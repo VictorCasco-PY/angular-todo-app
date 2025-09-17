@@ -1,0 +1,155 @@
+<div class="todo-list">
+  <!-- Header -->
+  <div class="todo-header mb-4">
+    <h1 class="h2 mb-3 text-center text-md-start">📝 Mi Lista de Tareas</h1>
+    <app-todo-form></app-todo-form>
+  </div>
+
+  <!-- Stats -->
+  @if (hasTodos()) {
+  <div class="todo-stats mb-3">
+    <div class="row text-center g-2">
+      <div class="col-12 col-sm-4">
+        <div class="card bg-primary text-white h-100">
+          <div class="card-body py-2">
+            <h6 class="card-title mb-0">Total</h6>
+            <h4 class="mb-0">{{ todosCount() }}</h4>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="card bg-warning text-white h-100">
+          <div class="card-body py-2">
+            <h6 class="card-title mb-0">Pendientes</h6>
+            <h4 class="mb-0">{{ pendingCount() }}</h4>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="card bg-success text-white h-100">
+          <div class="card-body py-2">
+            <h6 class="card-title mb-0">Completadas</h6>
+            <h4 class="mb-0">{{ completedCount() }}</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Controls -->
+  @if (hasTodos()) {
+  <div class="todo-controls mb-3">
+    <div class="row align-items-center g-2">
+      <div class="col-12 col-lg-6">
+        <!-- Filter buttons -->
+        <div class="btn-group w-100 w-lg-auto" role="group">
+          <button
+            type="button"
+            class="btn btn-sm"
+            [class.btn-primary]="currentFilter() === 'all'"
+            [class.btn-outline-primary]="currentFilter() !== 'all'"
+            (click)="onFilterChange('all')"
+          >
+            <span class="d-none d-sm-inline">Todas</span>
+            <span class="d-sm-none">Todas</span>
+            <span class="badge bg-light text-dark ms-1">{{ todosCount() }}</span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm"
+            [class.btn-warning]="currentFilter() === 'pending'"
+            [class.btn-outline-warning]="currentFilter() !== 'pending'"
+            (click)="onFilterChange('pending')"
+          >
+            <span class="d-none d-sm-inline">Pendientes</span>
+            <span class="d-sm-none">Pend.</span>
+            <span class="badge bg-light text-dark ms-1">{{ pendingCount() }}</span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm"
+            [class.btn-success]="currentFilter() === 'completed'"
+            [class.btn-outline-success]="currentFilter() !== 'completed'"
+            (click)="onFilterChange('completed')"
+          >
+            <span class="d-none d-sm-inline">Completadas</span>
+            <span class="d-sm-none">Comp.</span>
+            <span class="badge bg-light text-dark ms-1">{{ completedCount() }}</span>
+          </button>
+        </div>
+      </div>
+      <div class="col-12 col-lg-6 text-center text-lg-end">
+        <!-- Bulk actions -->
+        <div class="btn-group w-100 w-lg-auto mt-2 mt-lg-0">
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm"
+            (click)="onToggleAll()"
+            [title]="allCompleted() ? 'Desmarcar todas' : 'Marcar todas como completadas'"
+          >
+            {{ allCompleted() ? '☐ Todas' : '☑ Todas' }}
+          </button>
+          @if (hasCompletedTodos()) {
+          <button
+            type="button"
+            class="btn btn-outline-danger btn-sm"
+            (click)="onClearCompleted()"
+            title="Eliminar tareas completadas"
+          >
+            🗑️ Limpiar
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Todo Items -->
+  <div class="todo-items">
+    @if (!hasTodos()) {
+    <div class="text-center py-5">
+      <div class="text-muted">
+        <h4>🎉 ¡No hay tareas!</h4>
+        <p>Agrega tu primera tarea usando el formulario de arriba.</p>
+      </div>
+    </div>
+    } @else if (filteredTodos().length === 0) {
+    <div class="text-center py-5">
+      <div class="text-muted">
+        <h4>🔍 No hay tareas en este filtro</h4>
+        <p>Cambia el filtro para ver más tareas.</p>
+      </div>
+    </div>
+    } @else {
+    <div class="list-group">
+      @for (todo of filteredTodos(); track todo.id) {
+      <div class="list-group-item">
+        <app-todo-item [todo]="todo"></app-todo-item>
+      </div>
+      }
+    </div>
+    }
+  </div>
+
+  <!-- Footer -->
+  @if (hasTodos()) {
+  <div class="todo-footer mt-4 pt-3 border-top">
+    <div class="row g-2">
+      <div class="col-12 col-md-6 text-center text-md-start">
+        <small class="text-muted">
+          Mostrando {{ filteredTodos().length }} de {{ todosCount() }} tareas
+        </small>
+      </div>
+      <div class="col-12 col-md-6 text-center text-md-end">
+        <small class="text-muted">
+          Progreso: {{ completedCount() }}/{{ todosCount() }} ({{
+            todosCount() > 0 ? ((completedCount() / todosCount()) * 100 | number : '1.0-0') : 0
+          }}%)
+        </small>
+      </div>
+    </div>
+  </div>
+  }
+</div>

@@ -1,0 +1,73 @@
+<div class="todo-item" [class.completed]="todo().completed">
+  <div class="d-flex align-items-center gap-2 flex-wrap">
+    <!-- Checkbox -->
+    <div class="flex-shrink-0">
+      <input
+        type="checkbox"
+        class="form-check-input"
+        [checked]="todo().completed"
+        (change)="onToggleComplete()"
+      />
+    </div>
+
+    <!-- Todo content -->
+    <div class="flex-grow-1 min-width-0">
+      @if (isEditing()) {
+      <input
+        type="text"
+        class="form-control form-control-sm"
+        [(ngModel)]="editText"
+        (keypress)="onKeyPress($event)"
+        (blur)="onSaveEdit()"
+        #editInput
+      />
+      } @else {
+      <div
+        class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-1 gap-sm-2"
+      >
+        <span
+          class="todo-text"
+          [class.text-decoration-line-through]="todo().completed"
+          (dblclick)="onStartEdit()"
+        >
+          {{ todo().text }}
+        </span>
+        <small class="text-muted flex-shrink-0">
+          {{ todo().createdAt | date : 'short' }}
+        </small>
+      </div>
+      }
+    </div>
+
+    <!-- Actions -->
+    @if (!isEditing()) {
+    <div class="btn-group btn-group-sm flex-shrink-0">
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        (click)="onStartEdit()"
+        title="Editar"
+      >
+        ✏️
+      </button>
+      <button type="button" class="btn btn-outline-danger" (click)="onDelete()" title="Eliminar">
+        🗑️
+      </button>
+    </div>
+    } @else {
+    <div class="btn-group btn-group-sm flex-shrink-0">
+      <button type="button" class="btn btn-success btn-sm" (click)="onSaveEdit()" title="Guardar">
+        ✓
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        (click)="onCancelEdit()"
+        title="Cancelar"
+      >
+        ✕
+      </button>
+    </div>
+    }
+  </div>
+</div>

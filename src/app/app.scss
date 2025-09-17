@@ -1,0 +1,346 @@
+/* Estilos personalizados para la Todo App */
+
+.todo-form {
+  margin-bottom: 2rem;
+}
+
+.todo-item {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.todo-item:hover {
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.todo-item.completed {
+  opacity: 0.7;
+}
+
+.todo-text {
+  cursor: pointer;
+  user-select: none;
+}
+
+.todo-text:hover {
+  color: #007bff;
+}
+
+.todo-stats .card {
+  border: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.todo-controls .btn-group .btn {
+  border-radius: 20px;
+  margin-right: 0.5rem;
+}
+
+.todo-controls .btn-group .btn:last-child {
+  margin-right: 0;
+}
+
+.list-group-item {
+  border: 1px solid rgba(0,0,0,0.125);
+  border-radius: 8px !important;
+  margin-bottom: 0.5rem;
+}
+
+.list-group-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.todo-item {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .container-fluid .col-xl-6 {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 992px) {
+  .todo-controls .row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .todo-controls .col-md-6 {
+    width: 100%;
+    margin-bottom: 0;
+  }
+  
+  .todo-controls .text-end {
+    text-align: center !important;
+  }
+  
+  .btn-group {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .todo-stats .row {
+    gap: 0.5rem;
+  }
+  
+  .todo-stats .col-4 {
+    flex: 0 0 calc(33.333% - 0.5rem);
+    max-width: calc(33.333% - 0.5rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .container-fluid {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .todo-header h1 {
+    font-size: 1.75rem;
+    text-align: center;
+  }
+  
+  .todo-form .d-flex {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .todo-form .form-control {
+    width: 100%;
+  }
+  
+  .todo-form .btn {
+    width: 100%;
+  }
+  
+  .todo-stats .row {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .todo-stats .col-4 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .todo-controls .btn-group {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .todo-controls .btn-group .btn {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    border-radius: 8px !important;
+  }
+  
+  .todo-controls .btn-group .btn:last-child {
+    margin-bottom: 0;
+  }
+  
+  .todo-item .d-flex {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 0.75rem;
+  }
+  
+  .todo-item .flex-grow-1 {
+    width: 100%;
+  }
+  
+  .todo-item .btn-group {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .todo-item .btn-group .btn {
+    flex: 1;
+  }
+  
+  .todo-footer .row {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  
+  .todo-footer .col-md-6 {
+    width: 100%;
+  }
+  
+  .todo-footer .text-end {
+    text-align: center !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .container-fluid {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  
+  .todo-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .todo-form {
+    margin-bottom: 1.5rem;
+  }
+  
+  .todo-stats .card-body {
+    padding: 1rem 0.75rem;
+  }
+  
+  .todo-stats .card-title {
+    font-size: 0.875rem;
+  }
+  
+  .todo-stats h4 {
+    font-size: 1.5rem;
+  }
+  
+  .list-group-item {
+    padding: 0.75rem;
+  }
+  
+  .todo-item .btn-group .btn {
+    font-size: 0.875rem;
+    padding: 0.375rem 0.75rem;
+  }
+  
+  .text-center.py-5 {
+    padding: 2rem 1rem !important;
+  }
+  
+  .text-center.py-5 h4 {
+    font-size: 1.25rem;
+  }
+  
+  .text-center.py-5 p {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .container-fluid {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  
+  .todo-header h1 {
+    font-size: 1.25rem;
+  }
+  
+  .todo-stats .card-body {
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .todo-stats .card-title {
+    font-size: 0.75rem;
+  }
+  
+  .todo-stats h4 {
+    font-size: 1.25rem;
+  }
+  
+  .list-group-item {
+    padding: 0.5rem;
+  }
+  
+  .todo-item .btn-group .btn {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+  }
+}
+
+/* Mejoras adicionales para tablets */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .todo-controls .btn-group .btn {
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+  }
+  
+  .todo-item .btn-group .btn {
+    font-size: 0.875rem;
+  }
+}
+
+/* Mejoras para pantallas grandes */
+@media (min-width: 1400px) {
+  .container-fluid .col-xl-6 {
+    max-width: 50%;
+  }
+  
+  .todo-stats .card-body {
+    padding: 1.5rem 1rem;
+  }
+  
+  .todo-stats h4 {
+    font-size: 2rem;
+  }
+}
+
+/* Utilidades adicionales para responsividad */
+.min-width-0 {
+  min-width: 0;
+}
+
+/* Mejoras para accesibilidad táctil */
+@media (hover: none) and (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  
+  .todo-text {
+    padding: 0.5rem 0;
+  }
+}
+
+/* Mejoras para modo oscuro (si se implementa en el futuro) */
+@media (prefers-color-scheme: dark) {
+  .todo-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+  
+  .list-group-item {
+    background-color: rgba(255, 255, 255, 0.02);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Animaciones suaves para transiciones */
+.todo-item,
+.btn,
+.form-control {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Mejoras para impresión */
+@media print {
+  .todo-controls,
+  .todo-footer,
+  .btn {
+    display: none !important;
+  }
+  
+  .todo-item {
+    break-inside: avoid;
+    border: 1px solid #000;
+    margin-bottom: 0.5rem;
+  }
+}
